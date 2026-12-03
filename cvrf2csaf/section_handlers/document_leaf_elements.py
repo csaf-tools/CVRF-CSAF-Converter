@@ -19,7 +19,19 @@ class DocumentLeafElements(SectionHandler):
         # This element is new in CSAF, not present in CVRF
         self.csaf['csaf_version'] = self.csaf_version
 
-        self.csaf['category'] = root_element.DocumentType.text
+        if "Security Advisory" in root_element.DocumentType.text:
+            # the precise value from example 13 in
+            # https://docs.oasis-open.org/csaf/csaf-cvrf/v1.2/cs01/csaf-cvrf-v1.2-cs01.html#_Toc493508868
+            # would violate CSAF 2.0 mandatory test
+            #   6.1.26 Prohibited Document Category Name
+            # so we set it to the corresponding CSAF 2.0 profile
+            # also for substring matches as this is the most likely profile
+            self.csaf['category'] = "csaf_security_advisory"
+        else:
+            # others will fall back to be interpreted as profile `generic_csaf`
+            # unless they match one of the other profiles precisely
+            self.csaf['category'] = root_element.DocumentType.text
+
         self.csaf['title'] = root_element.DocumentTitle.text
 
     def _process_optional_elements(self, root_element):
