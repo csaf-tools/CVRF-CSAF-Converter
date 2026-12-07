@@ -30,16 +30,14 @@ class SectionHandler:
         """
         try:
             self._process_mandatory_elements(root_element)
-        # pylint: disable=broad-except
-        except Exception as e:
+        except Exception as e:  # pylint: disable=broad-exception-caught
             logging.error(
                 'Something went wrong when processing mandatory elements for %s. Reason: %s',
                 root_element.tag, e)
 
         try:
             self._process_optional_elements(root_element)
-        # pylint: disable=broad-except
-        except Exception as e:
+        except Exception as e:  # pylint: disable=broad-exception-caught
             logging.error(
                 'Something went wrong when processing optional elements for %s. Reason: %s',
                 root_element.tag, e)
