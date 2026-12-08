@@ -54,8 +54,7 @@ def get_config_from_file() -> dict:
             if key in config.keys():
                 config[key] = handle_boolean_config_values(key=key, val=config[key])
 
-    # pylint: disable=broad-except
-    except Exception as e:
+    except Exception as e:  # pylint: disable=broad-exception-caught
         critical_exit(f"Reading config.yaml failed: {e}.")
     return config
 
@@ -98,8 +97,7 @@ def store_json(json_dict, fpath):
             json.dump(json_dict, f, ensure_ascii=False, indent=2)
             logging.info("Successfully wrote %s.", fpath)
 
-    # pylint: disable=broad-except
-    except Exception as e:
+    except Exception as e:  # pylint: disable=broad-exception-caught
         critical_exit(f"Writing output file {fpath} failed. {e}")
 
 
