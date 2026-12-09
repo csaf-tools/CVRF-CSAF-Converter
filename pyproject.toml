@@ -1,12 +1,54 @@
 [build-system]
 requires = [
-    "setuptools",
-    "wheel",
-    "setuptools_scm",
-    "attrs",
-    "httpx",
+    "setuptools>=77",
+    "setuptools_scm>=8",
 ]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "cvrf2csaf"
+dynamic = ["version"]
+description = "Converts CVRF XML documents to CSAF JSON documents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "Deutsche Telekom Security GmbH", email = "cti@t-mobile.cz"},
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "lxml>=6.1.0",
+    "PyYAML>=6.0,<7",
+    "jsonschema>=4.4.0,<5",
+    "turvallisuusneuvonta",
+    "attrs",
+    "httpx",
+]
+
+[project.urls]
+Homepage = "https://github.com/csaf-tools/CVRF-CSAF-Converter/"
+"Bug Tracker" = "https://github.com/csaf-tools/CVRF-CSAF-Converter/issues"
+
+[project.scripts]
+cvrf2csaf = "cvrf2csaf.cvrf2csaf:main"
+
+[tool.setuptools]
+zip-safe = false
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["cvrf2csaf*"]
+
+[tool.setuptools.package-data]
+cvrf2csaf = [
+    "config/config.yaml",
+    "schemata/*",
+    "schemata/*/*",
+    "schemata/*/*/*",
+]
+
 [tool.setuptools_scm]
-write_to = "cvrf2csaf/_version.py"
+version_file = "cvrf2csaf/_version.py"
