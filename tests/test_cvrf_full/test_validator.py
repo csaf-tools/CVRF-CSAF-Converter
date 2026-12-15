@@ -24,12 +24,12 @@ MINIMAL_DOCUMENT = {
             "revision_history": [
                 {
                     "date": "2025-01-01T00:00:00.000+00:00",
-                    "number": "0",
+                    "number": "1",
                     "summary": "text",
                 }
             ],
             "status": "final",
-            "version": "0",
+            "version": "1",
         },
     }
 }
